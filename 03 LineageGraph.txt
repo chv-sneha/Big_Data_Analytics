@@ -1,0 +1,51 @@
+LineageGraph is useful to show the proper series of transformations, it shows how RDD is created from other RDD'S
+
+1) create a text file Long.txt 
+
+val inputRDD = sc.textFile("/Users/mac/Library/CloudStorage/OneDrive-Personal/BIG DATA/Long.txt")
+output : val inputRDD: org.apache.spark.rdd.RDD[String] = /Users/mac/Library/CloudStorage/OneDrive-Personal/BIG DATA/Long.txt 
+MapPartitionsRDD[16] at textFile at <console>:1
+
+2) Apply filter transformation for " scala " 
+
+val scalaRDD = inputRDD.filter( line => line.contains ( " scala" ))
+output : val scalaRDD: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[17] at filter at <console>:1
+
+3) Apply filter transformation for " spark " 
+
+val sparkRDD = inputRDD.filter( line => line.contains ("spark"))
+output: val sparkRDD: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[18] at filter at <console>:1
+
+4) Combine both RDD'S
+
+val sparkscalaRDD = scalaRDD.union(sparkRDD)
+output : val sparkscalaRDD: org.apache.spark.rdd.RDD[String] = UnionRDD[19] at union at <console>:1
+
+5) Perform an action 
+
+val first4 = sparkscalaRDD.take(4)
+first4.foreach(println)
+
+output : Iam learning scala
+the file contains lines with the words  scala and spark 
+Apache spark is big data framework 
+scala works well with spark 
+val first4: Array[String] = Array(Iam learning scala, "the file contains lines with the words  scala and spark ", "Apache spark is big data framework ", "scala works well with spark ")
+
+## TO SEE THE LINEAGE FLOW : 
+sparkscalaRDD.toDebugString
+
+output : 
+val res8: String =
+(4) UnionRDD[19] at union at <console>:1 []
+ |  MapPartitionsRDD[17] at filter at <console>:1 []
+ |  /Long.txt MapPartitionsRDD[16] at textFile at <console>:1 []
+ |  /Long.txt HadoopRDD[15] at textFile at <console>:1 []
+ |  MapPartitionsRDD[18] at filter at <console>:1 []
+ |  /Long.txt MapPartitionsRDD[16] at textFile at <console>:1 []
+ |  /Long.txt HadoopRDD[15] at textFile at <console>:1 []
+
+
+
+## LAZY EVALUATION : spark does not execute transformations immediatelyy 
+instead spark stores these transformations and creates Lineage graph ( a record of all operations ) 

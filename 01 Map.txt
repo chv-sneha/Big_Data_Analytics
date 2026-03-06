@@ -1,0 +1,68 @@
+#1 spark-shell ( to start the shell )
+
+sc -> sparkcontext ( Spark and is used to programmatically create Spark RDD, accumulators, and broadcast 
+variables on the cluste )
+
+1) Map one to one transformation
+
+val rdd = sc.parallelize(List(1, 2, 3, 4, 5))   // rdd : variable
+val double = rdd.map( x => x * 2 )              // double : variable
+
+output : 
+val rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[2] at parallelize at <console>:1
+val double: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[3] at map at <console>:1
+
+# rdd is the variable name . map() takes the each element of rdd one by one
+
+rdd.collect()      // returns the list  [ 1,2,3,4,5]
+double.collect()  // this gives the output [2,4,6,8,10]
+
+output : 
+val res0: Array[Int] = Array(1, 2, 3, 4, 5)
+val res1: Array[Int] = Array(2, 4, 6, 8, 10)
+
+2) flatMap : one to many transformations
+// WITH SPACE WORDS 
+// WITHOUT SPACE CHARECTERS 
+
+val rdd = sc.parallelize(List("Hello world" , "Spark" ,  "RDD"))
+val words = rdd.flatMap( line => line.split(" "))                 // space matters here 
+words.collect()
+
+output : 
+val rdd: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[4] at parallelize at <console>:1
+val words: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[5] at flatMap at <console>:2
+val res2: Array[String] = Array(Hello, world, Spark, RDD)
+
+3) filters : kepp only Elements that pass a condition 
+filter means condition 
+
+val rdd = sc.parallelize(List(1, 2, 3, 4, 5))
+val evens = rdd.filter( x => x % 2 == 0 )
+evens.collect()
+
+output : 
+val rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[6] at parallelize at <console>:1
+val evens: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[7] at filter at <console>:2
+val res3: Array[Int] = Array(2, 4)
+
+
+val rdd = sc.parallelize(List(1, 2, 3, 4, 5))
+val odds = rdd.filter( x => x % 2 != 0 )
+odds.collect()
+
+ouput : 
+val rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[8] at parallelize at <console>:1
+val odds: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[9] at filter at <console>:2
+val res4: Array[Int] = Array(1, 3, 5)
+
+4) distinct : Remove duplicates 
+
+val rdd = sc.parallelize(List(1,2,2,3,3,4,5))
+val unique = rdd.distinct()
+unique.collect()
+
+output : 
+val rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[10] at parallelize at <console>:1
+val unique: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[13] at distinct at <console>:2
+val res5: Array[Int] = Array(1, 2, 3, 4, 5)

@@ -1,0 +1,39 @@
+1) create list of numbers 
+
+val p = List(123,456,678,901,234,567,890)
+output : val p: List[Int] = List(123, 456, 678, 901, 234, 567, 890)
+
+2) convert list into RDD 
+
+val pd = sc.parallelize(p)  
+output : val pd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[0] at parallelize at <console>:1
+
+# Difference between Mapreduce and reduce 
+Map : for each and every element , 1 * 2 = 2
+Reduce : we get the total of all numbers
+
+3) Compute the sum of each element : x and y are temporary variables
+
+val sum = pd.reduce((x,y) => x + y)
+output : val sum: Int = 3849
+
+4) Understand the requirement for average 
+average = sum / count 
+sum : total of all numbers 
+count : total number of elements 
+
+5) Convert each number into a tuple 
+
+val drdd = pd.map( x => (x,1))
+output : val drdd: org.apache.spark.rdd.RDD[(Int, Int)] = MapPartitionsRDD[1] at map at <console>:1
+
+6) Use Reduce to compute Total sum and count 
+cobine the tuples using reduce 
+
+val rdd = drdd.reduce((x,y) => ( x._1 + y._1, x._2 + y._2 ))
+output : val rdd: (Int, Int) = (3849,7)
+
+7) Calculate the average 
+
+val avg = rdd._1 / rdd._2.toDouble
+output : val avg: Double = 549.8571428571429

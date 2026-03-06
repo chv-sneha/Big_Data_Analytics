@@ -1,0 +1,31 @@
+val p = List(123,456,678,901,234,567,890)
+
+val pd = sc.parallelize(p)
+
+val sum = pd.reduce((x,y) => x + y)
+
+val drdd = pd.map(x => (x,1))
+
+val rdd = drdd.reduce((x,y) => (x._1 + y._1, x._2 + y._2))
+
+val avg = rdd._1 / rdd._2.toDouble
+
+
+
+
+
+
+
+val inputRDD = sc.textFile("/Users/mac/Library/CloudStorage/OneDrive-Personal/BIG DATA/Long.txt")
+
+val scalaRDD = inputRDD.filter(line => line.contains("scala"))
+
+val sparkRDD = inputRDD.filter(line => line.contains("spark"))
+
+val sparkscalaRDD = scalaRDD.union(sparkRDD)
+
+val first4 = sparkscalaRDD.take(4)
+
+first4.foreach(println)
+
+sparkscalaRDD.toDebugString

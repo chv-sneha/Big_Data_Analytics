@@ -1,0 +1,6 @@
+Iam learning scala
+Apache spark is big data framework 
+scala works well with spark 
+big data processing using spark 
+scala programming language 
+the file contains lines with the words scala and spark 
